@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ذاد رمضان | فوانيس وزينة تضيء بيتك</title>
+  <title>ذاد رمضان | فوانيس مصرية أصيلة تضيء بيتك</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #060913;
-      --card: rgba(15, 23, 42, 0.72);
-      --border: rgba(245, 197, 66, 0.24);
+      --card: rgba(15, 23, 42, 0.74);
+      --border: rgba(245, 197, 66, 0.26);
       --gold: #f5c542;
       --gold-soft: #fde68a;
       --violet: #8b5cf6;
+      --cyan: #38bdf8;
       --text: #f8fafc;
       --muted: #94a3b8;
     }
@@ -21,9 +22,9 @@
 
     body {
       background:
-        radial-gradient(circle at 12% 12%, rgba(245, 197, 66, 0.16), transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(139, 92, 246, 0.2), transparent 38%),
-        radial-gradient(circle at 50% 90%, rgba(245, 197, 66, 0.08), transparent 45%),
+        radial-gradient(circle at 12% 12%, rgba(245, 197, 66, 0.18), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(139, 92, 246, 0.22), transparent 38%),
+        radial-gradient(circle at 50% 92%, rgba(245, 197, 66, 0.09), transparent 46%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -31,6 +32,7 @@
       position: relative;
     }
 
+    /* طبقة المؤثرات البصرية الخلفية */
     .sky-layer {
       position: fixed;
       inset: 0;
@@ -39,68 +41,106 @@
       overflow: hidden;
     }
 
+    .aurora-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: 0.22;
+      animation: orbDrift 11s ease-in-out infinite alternate;
+    }
+    .aurora-orb.gold-orb {
+      width: 320px;
+      height: 320px;
+      top: 6%;
+      right: -60px;
+      background: var(--gold);
+    }
+    .aurora-orb.violet-orb {
+      width: 360px;
+      height: 360px;
+      bottom: 8%;
+      left: -80px;
+      background: var(--violet);
+      animation-delay: -4s;
+    }
+
     .star {
       position: absolute;
-      width: 3px;
-      height: 3px;
       border-radius: 50%;
       background: var(--gold-soft);
+      box-shadow: 0 0 8px rgba(253, 230, 138, 0.75);
       animation: twinkle 3.2s infinite ease-in-out;
-      opacity: 0.7;
     }
 
     .crescent {
       position: absolute;
-      top: 84px;
+      top: 86px;
       left: 6%;
-      width: 78px;
-      height: 78px;
+      width: 82px;
+      height: 82px;
       border-radius: 50%;
-      box-shadow: -18px 10px 0 0 var(--gold);
-      filter: drop-shadow(0 0 18px rgba(245, 197, 66, 0.45));
+      box-shadow: -19px 11px 0 0 var(--gold);
+      filter: drop-shadow(0 0 22px rgba(245, 197, 66, 0.55));
       animation: floatSlow 6s ease-in-out infinite;
     }
 
     .lantern-swing {
       position: absolute;
-      top: 58px;
+      top: 56px;
       right: 7%;
-      font-size: 2.3rem;
+      font-size: 2.35rem;
       transform-origin: top center;
-      filter: drop-shadow(0 0 16px rgba(245, 197, 66, 0.55));
+      filter: drop-shadow(0 0 18px rgba(245, 197, 66, 0.6));
       animation: swing 4.5s ease-in-out infinite;
+    }
+    .lantern-swing::before {
+      content: "";
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      width: 1.5px;
+      height: 62px;
+      background: linear-gradient(to bottom, transparent, rgba(245, 197, 66, 0.65));
+      transform: translateX(-50%);
     }
 
     .lantern-swing.left-lantern {
       right: auto;
-      left: 19%;
-      top: 46px;
+      left: 20%;
+      top: 44px;
       font-size: 1.65rem;
       animation-delay: -1.8s;
       opacity: 0.85;
     }
 
+    @keyframes orbDrift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-25px, 28px) scale(1.12); }
+    }
     @keyframes swing {
-      0%, 100% { transform: rotate(-7deg); }
-      50% { transform: rotate(7deg); }
+      0%, 100% { transform: rotate(-7.5deg); }
+      50% { transform: rotate(7.5deg); }
     }
     @keyframes floatSlow {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-12px) rotate(4deg); }
     }
     @keyframes twinkle {
-      0%, 100% { opacity: 0.25; transform: scale(0.9); }
-      50% { opacity: 1; transform: scale(1.35); }
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.45); }
     }
 
-    header, .hero, .container, .drawer-overlay, .toast { position: relative; z-index: 2; }
+    header, .hero, .container, .drawer-overlay, .lightbox-overlay, .toast {
+      position: relative;
+      z-index: 2;
+    }
 
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      backdrop-filter: blur(16px);
-      background: rgba(6, 9, 19, 0.82);
+      backdrop-filter: blur(18px);
+      background: rgba(6, 9, 19, 0.84);
       border-bottom: 1px solid var(--border);
       padding: 13px 20px;
       display: flex;
@@ -116,14 +156,14 @@
       font-size: 1.35rem;
       font-weight: 900;
       color: var(--gold);
-      text-shadow: 0 0 20px rgba(245, 197, 66, 0.35);
+      text-shadow: 0 0 22px rgba(245, 197, 66, 0.4);
     }
 
-    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .btn-ghost {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       color: var(--text);
       padding: 8px 12px;
       border-radius: 10px;
@@ -146,10 +186,17 @@
       display: flex;
       align-items: center;
       gap: 7px;
-      box-shadow: 0 0 22px rgba(245, 197, 66, 0.28);
+      box-shadow: 0 0 24px rgba(245, 197, 66, 0.32);
       transition: transform 0.2s;
     }
     .btn-cart:hover { transform: translateY(-2px); }
+    .btn-cart.pulse { animation: cartPulse 0.38s ease; }
+
+    @keyframes cartPulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
 
     .cart-badge {
       background: #0b0f19;
@@ -161,25 +208,26 @@
 
     .hero {
       text-align: center;
-      padding: 50px 20px 26px;
-      max-width: 900px;
+      padding: 52px 20px 28px;
+      max-width: 920px;
       margin: 0 auto;
     }
 
     .hero-pill {
       display: inline-block;
-      padding: 6px 16px;
+      padding: 6px 18px;
       border-radius: 999px;
       background: rgba(245, 197, 66, 0.12);
       border: 1px solid var(--border);
       color: var(--gold-soft);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 700;
       margin-bottom: 14px;
+      box-shadow: 0 0 24px rgba(245, 197, 66, 0.14);
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 5vw, 3.15rem);
+      font-size: clamp(2rem, 5vw, 3.2rem);
       font-weight: 900;
       line-height: 1.3;
       margin-bottom: 12px;
@@ -190,18 +238,12 @@
       -webkit-text-fill-color: transparent;
     }
 
-    .hero p { color: var(--muted); font-size: 1.04rem; max-width: 680px; margin: 0 auto 22px; }
+    .hero p { color: var(--muted); font-size: 1.05rem; max-width: 700px; margin: 0 auto 22px; }
 
-    .trust-strip {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
+    .trust-strip { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
     .trust-chip {
-      background: rgba(139, 92, 246, 0.12);
-      border: 1px solid rgba(139, 92, 246, 0.32);
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(139, 92, 246, 0.35);
       color: #ddd6fe;
       padding: 6px 14px;
       border-radius: 999px;
@@ -209,17 +251,12 @@
       font-weight: 700;
     }
 
-    .container { max-width: 1200px; margin: 0 auto; padding: 18px 20px 84px; }
-
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 22px;
-    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 18px 20px 88px; }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(268px, 1fr)); gap: 22px; }
 
     .product-card {
       background: var(--card);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: 20px;
       overflow: hidden;
@@ -230,7 +267,7 @@
     .product-card:hover {
       transform: translateY(-6px);
       border-color: var(--gold);
-      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.5), 0 0 24px rgba(245, 197, 66, 0.15);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.52), 0 0 26px rgba(245, 197, 66, 0.18);
     }
 
     .product-img-wrap {
@@ -240,20 +277,15 @@
       overflow: hidden;
       cursor: zoom-in;
     }
-    .product-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.35s;
-    }
+    .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s; }
     .product-card:hover .product-img-wrap img { transform: scale(1.06); }
 
     .zoom-hint {
       position: absolute;
       bottom: 10px;
       left: 10px;
-      background: rgba(6, 9, 19, 0.78);
-      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(6, 9, 19, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       color: var(--gold-soft);
       font-size: 0.74rem;
       font-weight: 700;
@@ -270,20 +302,13 @@
       font-size: 0.78rem;
       font-weight: 800;
     }
-    .in-stock { background: rgba(34, 197, 94, 0.2); color: #86efac; border: 1px solid rgba(34,197,94,0.45); }
-    .out-stock { background: rgba(239, 68, 68, 0.22); color: #fca5a5; border: 1px solid rgba(239,68,68,0.45); }
+    .in-stock { background: rgba(34, 197, 94, 0.22); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.45); }
+    .out-stock { background: rgba(239, 68, 68, 0.24); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
 
     .product-body { padding: 16px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
     .product-title { font-size: 1.15rem; font-weight: 800; }
     .product-desc { color: var(--muted); font-size: 0.88rem; line-height: 1.55; flex: 1; }
-
-    .product-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 10px;
-    }
+    .product-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
     .product-price { font-size: 1.25rem; font-weight: 900; color: var(--gold); }
 
     .btn-add {
@@ -299,15 +324,9 @@
     .btn-add:active { transform: scale(0.95); }
     .btn-add:disabled { background: #334155; color: #94a3b8; cursor: not-allowed; }
 
-    .state-box {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 60px 20px;
-      color: var(--muted);
-      font-size: 1.08rem;
-    }
+    .state-box { grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--muted); font-size: 1.08rem; }
 
-    /* عارض الصورة بالحجم الكبير (Lightbox) */
+    /* عارض الصورة بالحجم الكامل */
     .lightbox-overlay {
       position: fixed;
       inset: 0;
@@ -333,8 +352,8 @@
       flex-direction: column;
       gap: 12px;
       overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 32px rgba(245, 197, 66, 0.15);
     }
-
     .lightbox-img-box {
       flex: 1;
       min-height: 0;
@@ -346,22 +365,8 @@
       overflow: auto;
       padding: 8px;
     }
-    .lightbox-img-box img {
-      max-width: 100%;
-      max-height: 72vh;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      border-radius: 10px;
-    }
-
-    .lightbox-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .lightbox-img-box img { max-width: 100%; max-height: 72vh; width: auto; height: auto; object-fit: contain; border-radius: 10px; }
+    .lightbox-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
     .lightbox-title { font-size: 1.1rem; font-weight: 900; color: var(--gold); }
     .lightbox-actions { display: flex; align-items: center; gap: 8px; }
 
@@ -369,7 +374,7 @@
     .drawer-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.68);
+      background: rgba(0, 0, 0, 0.7);
       backdrop-filter: blur(5px);
       z-index: 100;
       display: none;
@@ -388,26 +393,19 @@
       flex-direction: column;
       gap: 14px;
     }
-
-    .drawer-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-    }
+    .drawer-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
     .drawer-header h2 { color: var(--gold); font-size: 1.25rem; }
 
     .btn-close {
       width: 36px; height: 36px; border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.05);
       color: var(--text); font-size: 1.1rem; cursor: pointer;
     }
 
     .cart-items { display: flex; flex-direction: column; gap: 10px; }
     .cart-item {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.09);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 12px;
       padding: 10px;
       display: flex;
@@ -422,12 +420,12 @@
     .qty-controls { display: flex; align-items: center; gap: 6px; }
     .qty-btn {
       width: 28px; height: 28px; border-radius: 8px;
-      border: 1px solid var(--border); background: rgba(245,197,66,0.12);
+      border: 1px solid var(--border); background: rgba(245, 197, 66, 0.12);
       color: var(--gold); font-weight: 900; cursor: pointer;
     }
 
     .total-box {
-      background: rgba(245,197,66,0.09);
+      background: rgba(245, 197, 66, 0.09);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px 14px;
@@ -438,29 +436,41 @@
     .checkout-form { display: flex; flex-direction: column; gap: 11px; }
     .checkout-form label { font-size: 0.86rem; color: var(--muted); display: block; margin-bottom: 4px; }
     .checkout-form input, .checkout-form textarea, .checkout-form select {
-      width: 100%; background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.14); border-radius: 10px;
+      width: 100%; background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px;
       padding: 10px 12px; color: var(--text); font-size: 0.94rem; outline: none;
     }
     .checkout-form input:focus, .checkout-form textarea:focus, .checkout-form select:focus { border-color: var(--gold); }
+    .pay-note { font-size: 0.82rem; color: var(--gold-soft); margin-top: 5px; min-height: 18px; }
 
     .btn-whatsapp {
       background: linear-gradient(135deg, #25d366, #15803d);
       color: #fff; border: none; padding: 13px; border-radius: 12px;
       font-size: 1.04rem; font-weight: 900; cursor: pointer;
-      box-shadow: 0 8px 22px rgba(37,211,102,0.25);
+      box-shadow: 0 8px 22px rgba(37, 211, 102, 0.25);
     }
 
     .toast {
-      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
-      background: #0f172a; border: 1px solid var(--gold); color: var(--gold);
-      padding: 10px 20px; border-radius: 12px; font-weight: 800;
-      z-index: 200; display: none;
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-weight: 800;
+      z-index: 200;
+      display: none;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
     }
   </style>
 </head>
 <body>
   <div class="sky-layer" id="skyLayer">
+    <div class="aurora-orb gold-orb"></div>
+    <div class="aurora-orb violet-orb"></div>
     <div class="crescent"></div>
     <div class="lantern-swing">🏮</div>
     <div class="lantern-swing left-lantern">🏮</div>
@@ -471,16 +481,16 @@
     <div class="header-actions">
       <button class="btn-ghost" id="soundToggle" type="button">🔊 الصوت: شغال</button>
       <a href="https://sfman25.github.io/ZAD-RMADAN-admin/" class="btn-ghost">الأدمن</a>
-      <button class="btn-cart" onclick="toggleCart()">🛒 السلة <span class="cart-badge" id="cartCount">0</span></button>
+      <button class="btn-cart" id="cartBtn" onclick="toggleCart()">🛒 السلة <span class="cart-badge" id="cartCount">0</span></button>
     </div>
   </header>
 
   <section class="hero">
-    <div class="hero-pill">✨ بهجة رمضان تبدأ من زاوية بيتك</div>
+    <div class="hero-pill">🇪🇬 فوانيس مصرية أصيلة.. خيامية وصاج ونحاس</div>
     <h1>فوانيس <span>ذاد رمضان</span>.. دفء يكمّل لمتكم</h1>
-    <p>اختار القطع اللي تلمس قلبك وبيتك، دوس على الصورة لتكبيرها، واطلب في ثوانٍ على الواتساب.</p>
+    <p>اختار فوانيس مصرية يدوية من الخيامية والنحاس والصاج، دوس على الصورة لتكبيرها، واطلب في ثوانٍ على الواتساب.</p>
     <div class="trust-strip">
-      <span class="trust-chip">🏮 مختارة بعناية</span>
+      <span class="trust-chip">🏮 صناعة مصرية</span>
       <span class="trust-chip">⚡ تجهيز سريع</span>
       <span class="trust-chip">💬 تأكيد مباشر على واتساب</span>
     </div>
@@ -488,7 +498,7 @@
 
   <main class="container">
     <div class="products-grid" id="productsGrid">
-      <div class="state-box">جاري إضاءة الفوانيس وتحميل المنتجات... ✨</div>
+      <div class="state-box">جاري إضاءة الفوانيس المصرية... ✨</div>
     </div>
   </main>
 
@@ -506,20 +516,21 @@
         </div>
       </div>
       <div class="lightbox-img-box">
-        <img id="lightboxImg" src="" alt="معاينة المنتج" />
+        <img id="lightboxImg" src="" alt="معاينة الفانوس" />
       </div>
     </div>
   </div>
 
-  <div class="drawer-overlay" id="cartDrawer">
-    <div class="drawer">
+  <!-- السلة -->
+  <div class="drawer-overlay" id="cartDrawer" onclick="handleDrawerBackdrop(event)">
+    <div class="drawer" onclick="event.stopPropagation()">
       <div class="drawer-header">
         <h2>🛒 سلة ذاد رمضان</h2>
         <button class="btn-close" onclick="toggleCart()">✕</button>
       </div>
 
       <div class="cart-items" id="cartItems">
-        <p style="color:var(--muted); text-align:center;">السلة فاضية.. اختار فانوس ينور المكان.</p>
+        <p style="color:var(--muted); text-align:center;">السلة فاضية.. اختار فانوس مصري ينور المكان.</p>
       </div>
 
       <div class="total-box">
@@ -542,11 +553,8 @@
         </div>
         <div>
           <label>طريقة الدفع *</label>
-          <select id="custPayment" required>
-            <option value="الدفع عند الاستلام">الدفع عند الاستلام</option>
-            <option value="فودافون كاش">فودافون كاش</option>
-            <option value="إنستاباي (InstaPay)">إنستاباي (InstaPay)</option>
-          </select>
+          <select id="custPayment" required></select>
+          <div class="pay-note" id="payNoteDisplay"></div>
         </div>
         <button type="submit" class="btn-whatsapp">📲 إرسال الطلب عبر واتساب</button>
       </form>
@@ -561,6 +569,9 @@
 
     const WHATSAPP_NUMBER = "201000000000";
     const FALLBACK_IMG = "https://via.placeholder.com/600x450/0f172a/f5c542?text=Zad+Ramadan";
+    const DEFAULT_PAYMENTS = [
+      { id: "cod", name: "الدفع عند الاستلام", note: "الدفع كاش للمندوب وقت الاستلام", available: true }
+    ];
 
     const firebaseConfig = {
       apiKey: "AIzaSyBs7kpZZeBztteeiW6Ov-7MP8MRFDAIRvE",
@@ -576,48 +587,63 @@
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
 
+    /* توليد نجوم متلألئة بأحجام متنوعة */
     const sky = document.getElementById("skyLayer");
-    for (let i = 0; i < 28; i++) {
+    for (let i = 0; i < 34; i++) {
       const s = document.createElement("span");
+      const size = (1.8 + Math.random() * 2.8).toFixed(1);
       s.className = "star";
-      s.style.left = `${Math.random() * 100}%`;
-      s.style.top = `${Math.random() * 75}%`;
+      s.style.width = `${size}px`;
+      s.style.height = `${size}px`;
+      s.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+      s.style.top = `${(Math.random() * 78).toFixed(2)}%`;
+      s.style.animationDuration = `${(2.4 + Math.random() * 2.6).toFixed(2)}s`;
       s.style.animationDelay = `${(Math.random() * 3).toFixed(2)}s`;
       sky.appendChild(s);
     }
 
+    /* مؤثرات صوتية بـ Web Audio API */
     let soundEnabled = localStorage.getItem("zad_sound") !== "off";
     let audioCtx = null;
     const soundBtn = document.getElementById("soundToggle");
+
     function updateSoundBtn() {
       soundBtn.textContent = soundEnabled ? "🔊 الصوت: شغال" : "🔇 الصوت: مقفول";
     }
     updateSoundBtn();
+
+    function playTone(freq, duration = 0.11, type = "sine", delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const startAt = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, startAt);
+        gain.gain.setValueAtTime(0.065, startAt);
+        gain.gain.exponentialRampToValueAtTime(0.001, startAt + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(startAt);
+        osc.stop(startAt + duration);
+      } catch (_) {}
+    }
+
+    function playChime() {
+      playTone(587.33, 0.09, "triangle", 0);
+      playTone(880, 0.14, "sine", 0.07);
+    }
+
     soundBtn.addEventListener("click", () => {
       soundEnabled = !soundEnabled;
       localStorage.setItem("zad_sound", soundEnabled ? "on" : "off");
       updateSoundBtn();
-      if (soundEnabled) playTone(660, 0.08);
+      if (soundEnabled) playChime();
     });
 
-    function playTone(freq, duration = 0.1, type = "sine") {
-      if (!soundEnabled) return;
-      try {
-        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + duration);
-      } catch (_) {}
-    }
-
     let products = [];
+    let activePayments = DEFAULT_PAYMENTS;
     let cart = JSON.parse(localStorage.getItem("zad_ramadan_cart") || "[]");
 
     onValue(ref(db, "products"), (snap) => {
@@ -632,13 +658,45 @@
         `<div class="state-box">تعذر تحميل المنتجات. تأكد من قواعد Realtime Database.</div>`;
     });
 
+    onValue(ref(db, "paymentMethods"), (snap) => {
+      const val = snap.val();
+      if (!val) {
+        activePayments = DEFAULT_PAYMENTS;
+      } else {
+        const enabled = Object.entries(val)
+          .map(([id, item]) => ({ id, ...item }))
+          .filter(item => item.available !== false);
+        activePayments = enabled.length ? enabled : DEFAULT_PAYMENTS;
+      }
+      renderPaymentSelect();
+    });
+
+    function renderPaymentSelect() {
+      const select = document.getElementById("custPayment");
+      const prevVal = select.value;
+      select.innerHTML = activePayments
+        .map(m => `<option value="${m.name}" data-note="${m.note || ""}">${m.name}</option>`)
+        .join("");
+      if (prevVal && activePayments.some(m => m.name === prevVal)) select.value = prevVal;
+      updatePaymentNote();
+    }
+
+    function updatePaymentNote() {
+      const select = document.getElementById("custPayment");
+      const opt = select.options[select.selectedIndex];
+      document.getElementById("payNoteDisplay").textContent = opt?.dataset?.note || "";
+    }
+    document.getElementById("custPayment").addEventListener("change", () => {
+      playTone(520, 0.06);
+      updatePaymentNote();
+    });
+
     function renderProducts() {
       const grid = document.getElementById("productsGrid");
       if (!products.length) {
-        grid.innerHTML = `<div class="state-box">لسه مفيش منتجات معروضة.. أضف أول فانوس من صفحة الأدمن ✨</div>`;
+        grid.innerHTML = `<div class="state-box">لسه مفيش فوانيس معروضة.. أضف أول فانوس مصري من صفحة الأدمن ✨</div>`;
         return;
       }
-
       grid.innerHTML = products.map(p => {
         const available = p.available !== false;
         const imgSrc = p.image || FALLBACK_IMG;
@@ -653,7 +711,7 @@
             </div>
             <div class="product-body">
               <h3 class="product-title">${p.name}</h3>
-              <p class="product-desc">${p.description || 'قطعة مميزة تضيف لمسة رمضانية دافئة لمكانك.'}</p>
+              <p class="product-desc">${p.description || 'فانوس مصري أصيل يضيف لمسة رمضانية دافئة لبيتك.'}</p>
               <div class="product-footer">
                 <span class="product-price">${Number(p.price || 0).toLocaleString()} ج.م</span>
                 <button class="btn-add" ${!available ? 'disabled' : ''} onclick="addToCart('${p.id}')">
@@ -684,21 +742,29 @@
       addBtn.onclick = () => addToCart(p.id);
 
       overlay.classList.add("active");
-      playTone(587, 0.08);
+      playTone(620, 0.09, "sine");
     };
 
     window.closeLightbox = function(e) {
       if (e && e.target !== document.getElementById("lightboxOverlay")) return;
       document.getElementById("lightboxOverlay").classList.remove("active");
+      playTone(420, 0.06, "sine");
     };
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") document.getElementById("lightboxOverlay").classList.remove("active");
+      if (e.key === "Escape") {
+        document.getElementById("lightboxOverlay").classList.remove("active");
+        document.getElementById("cartDrawer").classList.remove("active");
+      }
     });
 
     function saveCart() {
       localStorage.setItem("zad_ramadan_cart", JSON.stringify(cart));
       updateCartUI();
+      const btn = document.getElementById("cartBtn");
+      btn.classList.remove("pulse");
+      void btn.offsetWidth;
+      btn.classList.add("pulse");
     }
 
     window.addToCart = function(id) {
@@ -708,7 +774,7 @@
       if (existing) existing.qty += 1;
       else cart.push({ id: p.id, name: p.name, price: Number(p.price || 0), image: p.image || "", qty: 1 });
       saveCart();
-      playTone(784, 0.11, "triangle");
+      playChime();
       showToast(`تمت إضافة "${p.name}" للسلة 🏮`);
     };
 
@@ -718,7 +784,7 @@
       item.qty += delta;
       if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
       saveCart();
-      playTone(delta > 0 ? 620 : 440, 0.07);
+      playTone(delta > 0 ? 660 : 410, 0.07, "triangle");
     };
 
     function updateCartUI() {
@@ -729,10 +795,9 @@
 
       const itemsEl = document.getElementById("cartItems");
       if (!cart.length) {
-        itemsEl.innerHTML = `<p style="color:var(--muted); text-align:center;">السلة فاضية.. اختار فانوس ينور المكان.</p>`;
+        itemsEl.innerHTML = `<p style="color:var(--muted); text-align:center;">السلة فاضية.. اختار فانوس مصري ينور المكان.</p>`;
         return;
       }
-
       itemsEl.innerHTML = cart.map(item => `
         <div class="cart-item">
           <img src="${item.image || FALLBACK_IMG}" alt="${item.name}" onerror="this.src='${FALLBACK_IMG}'" />
@@ -752,7 +817,11 @@
     window.toggleCart = function() {
       const drawer = document.getElementById("cartDrawer");
       drawer.classList.toggle("active");
-      if (drawer.classList.contains("active")) playTone(523, 0.09, "sine");
+      if (drawer.classList.contains("active")) playTone(523.25, 0.09, "sine");
+    };
+
+    window.handleDrawerBackdrop = function(e) {
+      if (e.target === document.getElementById("cartDrawer")) toggleCart();
     };
 
     function showToast(msg) {
@@ -760,12 +829,12 @@
       t.textContent = msg;
       t.style.display = "block";
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.style.display = "none", 2100);
+      window._toastTimer = setTimeout(() => t.style.display = "none", 2200);
     }
 
     document.getElementById("checkoutForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      if (!cart.length) return alert("اختار منتج واحد على الأقل أولاً.");
+      if (!cart.length) return alert("اختار فانوس واحد على الأقل أولاً.");
 
       const name = document.getElementById("custName").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
@@ -778,9 +847,9 @@
         .join("\n");
 
       const msg =
-`🌙 *طلب جديد - ذاد رمضان*
+`🇪🇬 *طلب جديد - ذاد رمضان*
 
-📦 *المنتجات المطلوبة:*
+🏮 *الفوانيس المطلوبة:*
 ${itemsText}
 
 💰 *الإجمالي:* ${totalPrice.toLocaleString()} ج.م
@@ -791,10 +860,12 @@ ${itemsText}
 • العنوان: ${address}
 • طريقة الدفع: ${payment}`;
 
-      playTone(880, 0.14, "triangle");
+      playTone(659.25, 0.08, "triangle", 0);
+      playTone(880, 0.14, "triangle", 0.08);
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
     });
 
+    renderPaymentSelect();
     updateCartUI();
   </script>
 </body>
