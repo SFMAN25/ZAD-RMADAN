@@ -212,7 +212,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
 
-    const WHATSAPP_NUMBER = "201000000000";
+    const DEFAULT_WHATSAPP = "201285577074";
     const FALLBACK_IMG = "https://via.placeholder.com/600x450/0f172a/f5c542?text=Zad+Ramadan";
     const DEFAULT_PAYMENTS = [
       { id: "cod", name: "الدفع عند الاستلام", note: "الدفع كاش للمندوب وقت الاستلام", available: true }
@@ -231,6 +231,16 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
+
+    let whatsappNumber = DEFAULT_WHATSAPP;
+
+    function normalizeEgWhatsapp(raw) {
+      const digits = String(raw || "").replace(/\D/g, "");
+      if (!digits) return DEFAULT_WHATSAPP;
+      if (digits.startsWith("20")) return digits;
+      if (digits.startsWith("0")) return "2" + digits;
+      return "20" + digits;
+    }
 
     const sky = document.getElementById("skyLayer");
     for (let i = 0; i < 34; i++) {
@@ -286,6 +296,11 @@
     let products = [];
     let activePayments = DEFAULT_PAYMENTS;
     let cart = JSON.parse(localStorage.getItem("zad_ramadan_cart") || "[]");
+
+    onValue(ref(db, "settings/whatsappNumber"), (snap) => {
+      const val = snap.val();
+      whatsappNumber = val ? normalizeEgWhatsapp(val) : DEFAULT_WHATSAPP;
+    });
 
     onValue(ref(db, "products"), (snap) => {
       const val = snap.val() || {};
@@ -531,7 +546,7 @@ ${itemsText}
 
       playTone(659.25, 0.08, "triangle", 0);
       playTone(880, 0.14, "triangle", 0.08);
-      window.open(`https://wa.me/${+201285577074}?text=${encodeURIComponent(msg)}`, "_blank");
+      window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank");
     });
 
     renderPaymentSelect();
